@@ -22,6 +22,11 @@ def main() -> int:
     if len(EMOJI) != 1:
         print("entry must be exactly one emoji", file=sys.stderr)
         return 1
+    # Gate check, mirroring the competition gate: UTF-8 text of 1 to
+    # 280 characters, not only white space.
+    if not 1 <= len(EMOJI) <= 280 or not EMOJI.strip():
+        print("entry fails the gate: 1-280 characters, not blank", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
